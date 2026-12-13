@@ -75,7 +75,7 @@ function batch(seq: number, slot: number, events: never[], positions: never[] = 
   const s = new BotState(hello()); const strat = new DipReversion();
   let seq = 0; let lastOrders: unknown[] = [];
   // 80 trades near price 0.050 over 800 slots, real reserve 30 SOL.
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 120; i++) {
     const slot = 1000 + i * 10;
     const b = batch(seq++, slot, [trade(slot, MINT, 0.05, i % 3 !== 0, 0.5, 30)]);
     s.applyBatch(b); lastOrders = strat.onBatch(s, b);
@@ -86,7 +86,7 @@ function batch(seq: number, slot: number, events: never[], positions: never[] = 
     [0.045, false, 1.2], [0.04, false, 1.2], [0.036, false, 1.0], [0.032, false, 0.8],
     [0.0325, true, 0.9], [0.0335, true, 1.1], [0.0345, true, 1.3],
   ];
-  let slot = 1800;
+  let slot = 2200;
   const pathOrders: unknown[] = [];
   for (const [p, isBuy, q] of path) {
     slot += 10;

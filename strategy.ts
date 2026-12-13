@@ -15,26 +15,26 @@ import type { Batch, BotState, OrderInput } from './vendor/makefun-bot.ts';
 const SOL = 1_000_000_000;
 
 // ---- entry parameters (v1) -------------------------------------------------
-const MIN_TRADES = 60; // established: this many trades already seen
+const MIN_TRADES = 100; // established: this many trades already seen
 const MIN_AGE_SLOTS = 400; // ~2.7 min of chain time since first seen
-const MIN_REAL_SOL = 6; // real SOL reserve: real money already in the curve
-const DIP_MIN = 0.26; // price at least 26% below reference
+const MIN_REAL_SOL = 10; // real SOL reserve: real money already in the curve
+const DIP_MIN = 0.32; // price at least 32% below reference
 const DIP_MAX = 0.62; // ...but not more than 62% below (that is a corpse)
 const BOUNCE_MIN = 0.035; // price already 3.5% off the dip trough
 const BUY_FLOW_RATIO = 0.8; // decayed buy vs sell volume (the bounce itself
 // is the primary confirmation; a dip is by construction sell-heavy, so
 // demanding buy dominance on top of a 3.5% bounce filters out real entries)
 const BUY_FLOW_MIN_SOL = 0.4; // decayed recent buy volume floor
-const TARGET_SOL = 0.55; // desired ticket, capped by the 1%-of-reserve rule
+const TARGET_SOL = 0.4; // desired ticket, capped by the 1%-of-reserve rule
 const MIN_TICKET_SOL = 0.04;
 const MAX_BUYS_PER_BATCH = 3;
 
 // ---- exit parameters -------------------------------------------------------
-const TAKE_PROFIT = 0.14;
-const STOP_LOSS = -0.13;
-const TRAIL_ARM = 0.1; // trailing exit arms after +10%
+const TAKE_PROFIT = 0.09;
+const STOP_LOSS = -0.09;
+const TRAIL_ARM = 0.07; // trailing exit arms after +7%
 const TRAIL_GIVEBACK = 0.06; // ...and fires on a 6% fall from the peak price
-const TIME_STOP_SLOTS = 1800; // ~12 min: a snap-back that has not come, won't
+const TIME_STOP_SLOTS = 900; // ~6 min: a snap-back that has not come, wont
 const STALE_SLOTS = 700; // no trade on the mint for this long: leave
 
 interface MintStats {
