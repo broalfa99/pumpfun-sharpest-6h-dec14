@@ -20,7 +20,7 @@ const MIN_AGE_SLOTS = 400; // ~2.7 min of chain time since first seen
 const MIN_REAL_SOL = 10; // real SOL reserve: real money already in the curve
 const DIP_MIN = 0.32; // price at least 32% below reference
 const DIP_MAX = 0.62; // ...but not more than 62% below (that is a corpse)
-const BOUNCE_MIN = 0.035; // price already 3.5% off the dip trough
+const BOUNCE_MIN = 0.045; // price already 3.5% off the dip trough
 const BUY_FLOW_RATIO = 0.8; // decayed buy vs sell volume (the bounce itself
 // is the primary confirmation; a dip is by construction sell-heavy, so
 // demanding buy dominance on top of a 3.5% bounce filters out real entries)
@@ -137,9 +137,9 @@ export class DipReversion {
     // Pace: aim for 20 distinct mints well inside a 6h window (~54k slots);
     // relax in steps only when clearly behind that pace.
     if (distinct >= 24) return 0;
-    if (elapsed > 30000 && distinct < 20) return 3;
-    if (elapsed > 18000 && distinct < 14) return 2;
-    if (elapsed > 9000 && distinct < 8) return 1;
+    if (elapsed > 20000 && distinct < 16) return 3;
+    if (elapsed > 12000 && distinct < 11) return 2;
+    if (elapsed > 6000 && distinct < 6) return 1;
     return 0;
   }
 
@@ -200,10 +200,10 @@ export class DipReversion {
 
     // ---- entries -------------------------------------------------------------
     const relax = this.urgency(batch);
-    const minTrades = [MIN_TRADES, 40, 25, 15][relax];
+    const minTrades = [MIN_TRADES, 60, 35, 20][relax];
     const minAge = [MIN_AGE_SLOTS, 300, 200, 120][relax];
-    const minReal = [MIN_REAL_SOL, 4, 2.5, 1.5][relax];
-    const dipMin = [DIP_MIN, 0.2, 0.15, 0.1][relax];
+    const minReal = [MIN_REAL_SOL, 6, 3.5, 2][relax];
+    const dipMin = [DIP_MIN, 0.24, 0.17, 0.12][relax];
     const bounceMin = [BOUNCE_MIN, 0.025, 0.015, 0.008][relax];
     const flowRatio = [BUY_FLOW_RATIO, 0.72, 0.62, 0.5][relax];
 
