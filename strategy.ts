@@ -20,7 +20,7 @@ const MIN_AGE_SLOTS = 400; // ~2.7 min of chain time since first seen
 const MIN_REAL_SOL = 10; // real SOL reserve: real money already in the curve
 const DIP_MIN = 0.32; // price at least 32% below reference
 const DIP_MAX = 0.62; // ...but not more than 62% below (that is a corpse)
-const BOUNCE_MIN = 0.045; // price already 3.5% off the dip trough
+const BOUNCE_MIN = 0.035; // price already 3.5% off the dip trough
 const BUY_FLOW_RATIO = 0.8; // decayed buy vs sell volume (the bounce itself
 // is the primary confirmation; a dip is by construction sell-heavy, so
 // demanding buy dominance on top of a 3.5% bounce filters out real entries)
